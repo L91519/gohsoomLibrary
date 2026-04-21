@@ -39,25 +39,13 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3")
 }
 
-publishing {
-    publications {
-        register<MavenPublication>("release") {
-            groupId = "com.gohsoom"
-            artifactId = "auth"
-            version = "0.1.0"
-
-            afterEvaluate {
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
                 from(components["release"])
-            }
-        }
-    }
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/L91519/gohsoomLibrary")
-            credentials {
-                username = System.getenv("GITHUB_ACTOR") ?: project.findProperty("gpr.user") as String? ?: ""
-                password = System.getenv("GITHUB_TOKEN") ?: project.findProperty("gpr.key") as String? ?: ""
+                groupId = "com.github.L91519.gohsoomLibrary"
+                artifactId = "auth"
             }
         }
     }

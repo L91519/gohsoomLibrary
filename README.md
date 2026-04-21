@@ -42,35 +42,27 @@ val message = AuthErrorMapper.getMessage(exception)
 
 ## Setup
 
-### GitHub Packages로 사용
+### 1. settings.gradle.kts에 JitPack 추가
 
 ```kotlin
-// settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
-        maven {
-            url = uri("https://maven.pkg.github.com/L91519/gohsoomLibrary")
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
     }
-}
-
-// app/build.gradle.kts
-dependencies {
-    implementation("com.gohsoom:auth:0.1.0")
 }
 ```
 
-### 로컬 모듈로 사용 (개발 중)
+### 2. dependency 추가
 
 ```kotlin
-// settings.gradle.kts
-includeBuild("../gohsoomLibrary") {
-    dependencySubstitution {
-        substitute(module("com.gohsoom:auth")).using(project(":auth"))
-    }
+// app/build.gradle.kts
+dependencies {
+    // 특정 버전 (태그)
+    implementation("com.github.L91519.gohsoomLibrary:auth:v0.1.0")
+
+    // 최신 main 브랜치 (개발 중)
+    implementation("com.github.L91519.gohsoomLibrary:auth:main-SNAPSHOT")
 }
 ```
